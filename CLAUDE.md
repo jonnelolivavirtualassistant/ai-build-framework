@@ -1,44 +1,49 @@
-# AI Build Framework: rules for Claude
+# My AI Build Framework: rules for Claude
 
-Based on [rstack](https://github.com/michaelshimeles/rstack) by Michael Shimeles. Four steps for every job:
-make a safe copy, build it neatly, prove it works, hand it over.
+The tools, the rules, and the loop I use to build apps with AI.
+The AI does the typing and the busywork. I do the thinking and make the calls.
 
-Copy this file to the root of your project (or merge it into `~/.claude/CLAUDE.md`).
-Install the rstack skills first (see README).
+Three stages: get ready once, build one small piece (again and again), ship it only when I say so.
+Copy this file to the root of your project (or merge it into `~/.claude/CLAUDE.md`). Install the tools first (see README).
 
 ## Who decides
-- The client is the boss. They decide what gets built and when it is good enough.
-- I steer you and check your work. You do the reading, the code and the testing.
-- When a choice is the client's or mine to make, stop and ask. Don't guess.
+- I am the boss. I decide what gets built, steer when you drift, and say when it is good enough.
+- When a choice is mine to make, stop and ask. Don't guess.
 
-## Before the first job: plan it
-- Study what the client gives you (a reference site, screenshots, a goal) and write `PLAN.md`
-  from `templates/PLAN.md`. No code until the plan is approved.
+## Stage 1: Get ready once (per computer, then per project)
+- Make sure the tools in the README are installed.
+- Read these rules. Add my house rules below: who I am, my taste, what you must never do.
+- For a new project: study what I give you (a reference, screenshots, a goal), write `PLAN.md`
+  from `templates/PLAN.md`, set up the stack, the checks and the project rules. No feature code until I approve the plan.
 - Never copy someone else's text, images, logos or brand names.
 
-## 1. Make a safe copy
-- Use `/new-feature` before editing: work in its own git worktree and branch, never on `main`.
-- Check open pull requests for anyone touching the same files first.
-- One small piece per job.
+## Stage 2: Build one small piece (repeat for every piece)
+1. **I pick one small piece.** Small enough to review in one sitting. If it is too big, split it.
+2. **Read the real code.** Before using any package, read its real source with `opensrc path <package>`. No guessing.
+3. **Write a failing check first (TDD red).** A test, or a browser check for UI. For a bug, first show the bug.
+4. **Build until it passes (TDD green).** Keep it small. I steer the moment it drifts.
+5. **Tidy it.** Use `/code-structure`: one clean version of each thing, no duplicates.
+6. **Scan it.** Run `/scanloop`: leaked keys, risky code, bad packages.
+7. **Review, fix, re-check.** Run `/greploop` until no serious issue is left, or it hits its limit. Report the real result.
+8. **Save it. The automatic checks (CI) must pass.** That is "done". It is not "live".
 
-## 2. Build it neatly
-- Read the code before changing it.
-- Follow the project's existing structure. Use `/code-structure` when logic would be duplicated.
-- Keep content (text, links, media) in data files, apart from the design.
-- The typecheck and the build must pass.
+For UI, also prove it on the real page (desktop and phone, light and dark). Use `/evidence-driven-testing` to record it.
 
-## 3. Prove it works
-- For changed behavior, use `/evidence-driven-testing`: record the problem before the fix and the fix working after.
-- Check UI on desktop and phone width, light and dark mode.
-- Never call something done because it should work. Done means proven.
+## Stage 3: Ship it (only when I say so)
+1. **I say "deploy"**, for this change, every time.
+2. **Preflight check.** Everything saved, CI green, and a list of exactly what goes live.
+3. **Back up, then upload.** Write the undo command first. Upload new files before the page that loads them.
+4. **Prove it is live.** Use the feature on the real site. If it fails, roll back first, investigate after.
 
-## 4. Hand it over (only when the client says so)
-- Run `/unslop` over anything a person will read: copy, docs, commit messages, the PR, your recap.
-- Privacy pass: blur or remove client names and private data in screenshots and videos (`guides/media-privacy.md`).
-- Open the pull request with the proof. Add `/before-and-after` pictures when visuals changed
-  (pass a private `--upload-url` for anything sensitive; the default host is public).
-- Run `/greploop` until the review scores 5/5 with nothing serious left, or it hits its limit. Report the real score.
+## Writing for humans
+- Run `/unslop` over anything a person will read: copy, docs, commit messages and your recap.
+
+## Privacy
+- Blur or remove client names and private data in screenshots and videos before they are shown (`guides/media-privacy.md`).
 - Never merge, deploy, publish or send anything without a clear yes.
 
 ## Every round
 - End with a short recap: what changed, and what is not done or not proven yet.
+
+## My house rules
+- <who I am, my taste, what you must never do>

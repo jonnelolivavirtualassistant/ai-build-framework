@@ -1,18 +1,32 @@
-# AI Build Framework
+# My AI Build Framework
 
-How I build websites, tools and automations for clients with **Claude Code**, explained simply:
-the client is the boss, the AI is the helper, and everything gets proven.
+The tools, the rules, and the loop I use to build apps with AI. The AI does the typing and the busywork.
+I do the thinking and make the calls. You stay in charge. The AI does the heavy lifting.
 
-Based on [rstack](https://github.com/michaelshimeles/rstack) by Michael Shimeles. Layout inspired by [Kenneth Villar](https://portfolio.brewedops.cloud/).
+Credits: [Shimeles](https://github.com/michaelshimeles) (rstack) and [Kenneth Villar](https://portfolio.brewedops.cloud/).
 
-## Four steps for every job
+## Three stages, explained like you're five
 
-| Step | Like you're five | Tool |
-|---|---|---|
-| **01 Make a safe copy** | Draw on tracing paper, so the real drawing never gets ruined. | `new-feature` |
-| **02 Build it neatly** | Look before touching, build it, keep one tidy toy box. | `code-structure` |
-| **03 Prove it works** | Show your homework: a video of the test working. | `evidence-driven-testing` |
-| **04 Hand it over** | Plain words, before and after pictures, and a teacher who marks it until it gets full marks. Then the client says yes. | `unslop`, `before-and-after`, `greploop` |
+**01 Get ready once** (one time per computer, then once per project)
+1. AI: **Put the toolbox in.** One line to type, in the AI app you already use.
+2. You: **Write your house rules.** Who you are, what you like, what it must never do.
+3. AI: **Start the project.** It sets up the tools, the checks and the rules.
+
+**02 Build one small piece** (again and again)
+1. You: **Pick one small piece.** Small enough to check in one go.
+2. AI: **Read the real instructions.** `opensrc`: it reads the real code, no guessing.
+3. AI: **Write the test first.** TDD red: a test that fails, because the thing is not built yet.
+4. AI: **Build until the test passes.** TDD green: you steer it back if it wanders off.
+5. AI: **Tidy up.** `code-structure`: one of each thing, no messy copies.
+6. Auto: **Safety scan.** `scanloop`: looks for leaked passwords, risky code and bad parts.
+7. AI: **Check, fix, check again.** `greploop`: keeps going until nothing serious is left.
+8. Auto: **Save it, robot checks it.** CI must pass. That means "done". It does not mean "live".
+
+**03 Ship it** (only when you say so)
+1. You: **Say "go live".** For this piece, every single time.
+2. Auto: **Pre-flight check.** Everything saved, all checks green, a list of what goes live.
+3. AI: **Make a backup, then upload.** The undo button is ready before anything changes.
+4. AI: **Prove it is live.** Use it for real, or undo first and look later.
 
 ## What's inside
 
@@ -53,34 +67,33 @@ Copy-Item -Recurse ai-build-framework\templates, ai-build-framework\checklists, 
 Optional: copy `examples/.claude/launch.json` into your project's `.claude/` folder and change the command and port
 to match your dev server, so Claude can open the page in the desktop app's built-in browser.
 
-## Add the rstack skills
+## Install the tools
 
-The four steps use skills from [rstack](https://github.com/michaelshimeles/rstack). Install them from rstack itself
-(they are not copied here; rstack's own skills have no open license):
+None of these are copied into this repo. Install each from its own project:
 
-```bash
-npx skills add michaelshimeles/rstack
-```
+| Tool | Used in | Install |
+|---|---|---|
+| [opensrc](https://github.com/vercel-labs/opensrc) (Vercel Labs, Apache-2.0) | Read the real code | `npm install -g opensrc` |
+| [rstack](https://github.com/michaelshimeles/rstack) skills: `code-structure`, `greploop`, `evidence-driven-testing`, `unslop` | Tidy, review loop, proof video, plain words | `npx skills add michaelshimeles/rstack` |
+| `scanloop` from [agentic-framework-kit](https://github.com/brewed-ops/agentic-framework-kit) (MIT) | Safety scan | follow that repo's README |
+| [Greptile](https://www.greptile.com) on your GitHub repo, plus a signed-in `gh` | Needed by `greploop` | install the Greptile GitHub app |
+| A CI workflow (for example GitHub Actions) | Robot check on every save | add one that runs your tests and build |
 
-What each one needs:
-- `new-feature`: a git repo with a `main` branch.
-- `code-structure`: nothing extra.
-- `evidence-driven-testing`: Python 3 and FFmpeg. Run `python scripts/evidence.py doctor` from the skill folder. It records the whole screen, so close private windows.
-- `before-and-after`: `npm i -g @vercel/before-and-after agent-browser`. Its default upload host is public; use `--upload-url` for anything private.
-- `greploop`: the [Greptile](https://www.greptile.com) app on your GitHub repo and a signed-in `gh`.
-- `unslop`: nothing extra.
+Notes:
+- `evidence-driven-testing` needs Python 3 and FFmpeg. Run `python scripts/evidence.py doctor` from the skill folder. It records the whole screen, so close private windows.
+- rstack's own skills have no open license, so they are linked here, not copied.
 
 ## Then use it
 
 1. Give Claude a goal and a reference: *"Study this site and write PLAN.md. Don't code yet."*
 2. Fill in the "What I need from you" list in `PLAN.md`, then say go.
-3. Ask for one change at a time. A screenshot and one sentence is enough.
-4. Review each change. Keep it, tweak it, or change direction.
-5. When it's ready: *"Do the privacy pass, then build for production."*
+3. Pick one small piece at a time. A screenshot and one sentence is enough. Claude runs the 8 build steps.
+4. Review each piece. Keep it, tweak it, or change direction.
+5. When it's ready, say *"deploy"*. Claude runs the preflight, backs up, uploads and proves it is live.
 
 ## Tools I use with it
 
-Claude Code (in the Claude desktop app) · rstack skills · Git and GitHub · Greptile · React · Vite · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · FFmpeg · Python (Pillow)
+Claude Code (in the Claude desktop app) · opensrc · rstack skills · scanloop · Git, GitHub and CI · Greptile · React · Vite · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · FFmpeg · Python (Pillow)
 
 The framework itself doesn't depend on that stack. `CLAUDE.md` works for any project Claude Code can build.
 
