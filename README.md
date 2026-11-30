@@ -1,6 +1,6 @@
 # My AI Build Framework
 
-The tools, the rules, and the loop I use to build apps with AI. The AI does the typing and the busywork.
+How I use and build with AI. The AI does the typing and the busywork.
 I do the thinking and make the calls. You stay in charge. The AI does the heavy lifting.
 
 Credits: [Shimeles](https://github.com/michaelshimeles) (rstack) and [Kenneth Villar](https://portfolio.brewedops.cloud/).

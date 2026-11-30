@@ -1,6 +1,6 @@
 # My AI Build Framework: rules for Claude
 
-The tools, the rules, and the loop I use to build apps with AI.
+How I use and build with AI.
 The AI does the typing and the busywork. I do the thinking and make the calls.
 
 Three stages: get ready once, build one small piece (again and again), ship it only when I say so.
