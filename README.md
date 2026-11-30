@@ -74,14 +74,14 @@ None of these are copied into this repo. Install each from its own project:
 | Tool | Used in | Install |
 |---|---|---|
 | [opensrc](https://github.com/vercel-labs/opensrc) (Vercel Labs, Apache-2.0) | Read the real code | `npm install -g opensrc` |
-| [rstack](https://github.com/michaelshimeles/rstack) skills: `code-structure`, `greploop`, `evidence-driven-testing`, `unslop` | Tidy, review loop, proof video, plain words | `npx skills add michaelshimeles/rstack` |
+| rstack skills: `code-structure`, `greploop`, `evidence-driven-testing`, `unslop` ([our fork](https://github.com/jonnelolivavirtualassistant/rstack) of [Shimeles' rstack](https://github.com/michaelshimeles/rstack)) | Tidy, review loop, proof video, plain words | `npx skills add jonnelolivavirtualassistant/rstack` |
 | `scanloop` from [agentic-framework-kit](https://github.com/brewed-ops/agentic-framework-kit) (MIT) | Safety scan | follow that repo's README |
 | [Greptile](https://www.greptile.com) on your GitHub repo, plus a signed-in `gh` | Needed by `greploop` | install the Greptile GitHub app |
 | A CI workflow (for example GitHub Actions) | Robot check on every save | add one that runs your tests and build |
 
 Notes:
 - `evidence-driven-testing` needs Python 3 and FFmpeg. Run `python scripts/evidence.py doctor` from the skill folder. It records the whole screen, so close private windows.
-- rstack's own skills have no open license, so they are linked here, not copied.
+- rstack is kept as a GitHub fork so credit and history stay with its author. Its own skills have no open license, so they are not copied into this repo.
 
 ## Then use it
 
