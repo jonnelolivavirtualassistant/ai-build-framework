@@ -1,19 +1,18 @@
 # AI Build Framework
 
-The loop I use to build websites, tools and automations for clients with **Claude Code**.
-The client makes every call, Claude does the heavy lifting, and every piece is proven on the real page before the client sees it.
+How I build websites, tools and automations for clients with **Claude Code**, explained simply:
+the client is the boss, the AI is the helper, and everything gets proven.
 
-Built on [rstack](https://github.com/michaelshimeles/rstack) by Michael Shimeles: plan, build, prove, ship.
+Based on [rstack](https://github.com/michaelshimeles/rstack) by Michael Shimeles. Layout inspired by [Kenneth Villar](https://portfolio.brewedops.cloud/).
 
-My own portfolio was built this way.
+## Four steps for every job
 
-## Three stages
-
-| Stage | When | Who does what |
+| Step | Like you're five | Tool |
 |---|---|---|
-| **01 Plan it** | once per project | **Client:** shares the goal and an example. **Claude:** studies it. **Me:** write `PLAN.md`. **Client:** approves. |
-| **02 Build and prove one piece** | repeats for every piece | **Client:** asks for a change (a screenshot and a note). **Claude:** reads the code, makes the change. **Auto:** typecheck and build. **Claude:** proves it on the real page (`evidence-driven-testing`). **Me:** check it. **Client:** reviews. |
-| **03 Ship it** | only when the client says so | **Claude:** privacy pass and plain-words pass (`unslop`). **Client:** gives the go-ahead. **Auto:** production build. |
+| **01 Make a safe copy** | Draw on tracing paper, so the real drawing never gets ruined. | `new-feature` |
+| **02 Build it neatly** | Look before touching, build it, keep one tidy toy box. | `code-structure` |
+| **03 Prove it works** | Show your homework: a video of the test working. | `evidence-driven-testing` |
+| **04 Hand it over** | Plain words, before and after pictures, and a teacher who marks it until it gets full marks. Then the client says yes. | `unslop`, `before-and-after`, `greploop` |
 
 ## What's inside
 
@@ -56,20 +55,20 @@ to match your dev server, so Claude can open the page in the desktop app's built
 
 ## Add the rstack skills
 
-The framework uses two skills from [rstack](https://github.com/michaelshimeles/rstack). Install them with its own instructions
+The four steps use skills from [rstack](https://github.com/michaelshimeles/rstack). Install them from rstack itself
 (they are not copied here; rstack's own skills have no open license):
 
 ```bash
-npx skills add michaelshimeles/rstack -s unslop -s evidence-driven-testing
+npx skills add michaelshimeles/rstack
 ```
 
-Or by hand: clone rstack and copy the `unslop` and `evidence-driven-testing` folders into `~/.claude/skills/`.
-
-- `evidence-driven-testing` records a video of Claude testing each change. Needs Python 3 and FFmpeg.
-  Check your machine with `python scripts/evidence.py doctor` from the skill folder. It records the whole screen, so close private windows first.
-- `unslop` cleans AI phrasing out of anything a person will read.
-
-rstack's other skills (`new-feature`, `greploop`) add git worktrees and Greptile PR reviews, for projects that live on GitHub.
+What each one needs:
+- `new-feature`: a git repo with a `main` branch.
+- `code-structure`: nothing extra.
+- `evidence-driven-testing`: Python 3 and FFmpeg. Run `python scripts/evidence.py doctor` from the skill folder. It records the whole screen, so close private windows.
+- `before-and-after`: `npm i -g @vercel/before-and-after agent-browser`. Its default upload host is public; use `--upload-url` for anything private.
+- `greploop`: the [Greptile](https://www.greptile.com) app on your GitHub repo and a signed-in `gh`.
+- `unslop`: nothing extra.
 
 ## Then use it
 
@@ -81,7 +80,7 @@ rstack's other skills (`new-feature`, `greploop`) add git worktrees and Greptile
 
 ## Tools I use with it
 
-Claude Code (in the Claude desktop app) · rstack skills (unslop, evidence-driven-testing) · React · Vite · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · FFmpeg · Python (Pillow)
+Claude Code (in the Claude desktop app) · rstack skills · Git and GitHub · Greptile · React · Vite · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · FFmpeg · Python (Pillow)
 
 The framework itself doesn't depend on that stack. `CLAUDE.md` works for any project Claude Code can build.
 
